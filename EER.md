@@ -2,12 +2,16 @@
 
 Modelo extraído do MySQL 8.0.45 e cruzado com as entidades JPA em `backend/src/main/java/com/temdetudo/erp/entity`.
 
+Atualização wiki: **2026-12-06** (branch `20261206`). Backup zip: `backups/mysql/20261206/`.
+
 `ddl-auto=none`: o schema vive no MySQL. Scripts no repositório:
 
 | Arquivo | Função |
 | --- | --- |
 | `backend/src/main/resources/db/schema.sql` | Referência / bootstrap das tabelas de operação |
 | `backend/src/main/resources/db/V20260829__indexes_views.sql` | FKs, índices e views |
+| `backend/src/main/resources/db/V20260915__*.sql` | Midia, juros, bens, estoque auditoria |
+| `backend/src/main/resources/db/V20261019__produto_origem_id.sql` | Origem produto |
 | `docs/eer/schema-eer.md` | Mesmo conteúdo (no código) |
 
 Não há arquivo `.mwb`. O diagrama Mermaid abaixo é o modelo.
