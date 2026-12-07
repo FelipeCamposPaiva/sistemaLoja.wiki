@@ -2,7 +2,7 @@
 
 ## Papel
 
-Apache Lounge **2.4.71** em `C:\Apache24` serve o build Vite e faz proxy reverso para o Spring.
+Apache Lounge **2.4.x** em `C:\Apache24` serve o build Vite e faz proxy reverso para o Spring (via Node BFF `:3000` no lab atual, ou direto `:8080` conforme vhost).
 
 ## Portas
 
@@ -10,37 +10,35 @@ Apache Lounge **2.4.71** em `C:\Apache24` serve o build Vite e faz proxy reverso
 | --- | --- |
 | 80 | Apache default (não é o ERP) |
 | **8088** | HTTP ERP (SPA + proxy) |
-| **8443** | HTTPS ERP (cert autoassinado `conf/ssl/erp-local.*`) |
+| **8443** | HTTPS ERP (cert autoassinado) |
 | 8080 | Spring Boot |
+| 3000 | Node BFF (`ops/node-back`) |
 | 5173 | Vite DEV (sem Apache) |
-
-Motivo 8088/8443: `httpd.conf` já escuta 80; evita conflito e privilegio.
+| 3306 | MySQL |
 
 ## Rotas Apache
 
 | Path | Destino |
 | --- | --- |
-| `/` | `frontend/dist` (SPA + rewrite `index.html`) |
-| `/api`, `/uploads` | `http://127.0.0.1:8080` |
-| `/ws/` | `ws://127.0.0.1:8080/ws/` (tunnel; Spring ainda sem WS) |
+| `/` | `C:\Apache24\htdocs\erp` (SPA) |
+| `/api`, `/uploads` | proxy → Node/Spring |
+| `/ws/` | tunnel WS (Spring ainda sem endpoint) |
+| `/health` | via Node |
 | `/teste.html` | `ops/apache/teste-erp.html` |
 
-Conf no repo: `ops/apache/erp-vhost.conf`, `erp-ports.conf`, `install-deploy.ps1`, `URLS.txt`.
+Conf: `ops/apache/erp-vhost.conf`, `erp-ports.conf`, `install-deploy.ps1`, `URLS.txt`.
 
-## Deploy
+## Deploy rápido (lab)
 
 ```powershell
 cd frontend
 $env:VITE_API_URL='/api'
 npm run build
-
-cd ..\backend
-.\mvnw.cmd -Pdesktop -DskipTests package
-
-powershell -ExecutionPolicy Bypass -File ops\apache\install-deploy.ps1
+# copiar dist → backend/target/classes/static
+node ops/node-back/deploy.mjs
 ```
 
-Teste: http://127.0.0.1:8088/teste.html · App: http://127.0.0.1:8088/
+Homologado: login JWT, `/pdv`, `/financeiro` (caixa do dia) em `http://127.0.0.1:8088`.
 
 ## Backup MySQL
 

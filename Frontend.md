@@ -12,6 +12,17 @@ App React em `frontend/` (Vite 8). ERP completo + loja pública.
 | HTTP | Axios · `VITE_API_URL` (prod: `/api`) |
 | UI | Bootstrap 5, Lucide, Recharts, jsPDF, xlsx |
 
+## Bind com a base ingerida (2026-12-06)
+
+| Serviço front | API | Comportamento |
+| --- | --- | --- |
+| `clientes.service` | `/contatos` → fallback `/clientes` | Preferência tabela `contatos` |
+| `pedidoVenda.service` | `/pedidos-venda?desde&ate&limit` | Sem seed demo sobre API |
+| `contaReceber.service` | `/contas-receber?limit` | Limite para listas grandes |
+| `produto.service` | `/produtos` | Já API |
+
+Telas: `ClientesFornecedores`, `PedidoVenda` (recarrega ao mudar período), `ContasReceber`.
+
 ## DEV
 
 `vite.config.js`: proxy `/api` e `/uploads` → `127.0.0.1:8080`; sobe Spring se 8080 livre.
@@ -22,13 +33,13 @@ Auth: `useAuth` + `PublicRoute` / `PrivateRoute`. Token no cliente.
 
 - **Loja pública** (`LojaLayout`): `/`, `/c/:grupo`, `/produto/:id`, `/carrinho`, `/checkout`, `/conta`, `/fale`…
 - **Auth:** `/login`, `/esqueci-senha`
-- **ERP** (`AppLayout`): índice, dashboard, cadastros, suprimentos, vendas, finanças, OS, CRM, loja-admin, RH/ponto, preferências, ferramentas…
+- **ERP** (`AppLayout`): índice, dashboard, cadastros, suprimentos, vendas, finanças, OS, CRM, loja-admin, RH/ponto, preferências…
 
-Mapa completo: `frontend/src/routes/AppRoutes.jsx` + menu `constants/menu.js`.
+Mapa: `frontend/src/routes/AppRoutes.jsx` + menu `constants/menu.js` (Loja virtual enxuta — ver [[Servico-Loja]]).
 
 ## Stub `Modulo`
 
-Itens de menu **sem** rota explícita usam `pages/shared/Modulo.jsx` (lista em `localStorage`). Exemplos típicos: conferência de compra, contratos/cobranças de serviço, pós-venda e-commerce. Ver [[Andamento]].
+Itens sem rota explícita usam `pages/shared/Modulo.jsx` (lista em `localStorage`). Exemplos: conferência de compra, contratos/cobranças de serviço, pós-venda e-commerce. Ver [[Andamento]].
 
 ## Build / deploy
 
@@ -36,8 +47,8 @@ Itens de menu **sem** rota explícita usam `pages/shared/Modulo.jsx` (lista em `
 cd frontend
 set VITE_API_URL=/api
 npm run build
+# espelhar em backend/target/classes/static e
+node ops/node-back/deploy.mjs   # → C:\Apache24\htdocs\erp
 ```
 
-`frontend/dist` → DocumentRoot Apache e/ou perfil Maven `-Pdesktop`. Detalhes: [[Infra-Apache]].
-
-Book: `book/02-andamento-frontend.md`.
+Detalhes: [[Infra-Apache]]. Book: `book/02-andamento-frontend.md`.

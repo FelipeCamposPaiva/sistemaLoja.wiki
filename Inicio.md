@@ -6,15 +6,16 @@ Atualização: **2026-12-06** · branch [`20261206`](https://github.com/FelipeCa
 
 ## Comece por
 
-- [[Home]] — visão geral e como rodar
+- [[Home]] — visão geral, volumes e como rodar
 - [[Goals]] — o que falta para “terminar”
 - [[Andamento]] — status front/back
-- [[Backend]] / [[Frontend]] / [[EER]]
+- [[Servico-Migracao]] — cut-over Olist
+- [[Backend]] / [[Frontend]] / [[EER]] / [[Infra-Apache]]
 - Serviços detalhados no [[_Sidebar|menu lateral]]
 
 ## Book no código
 
-No repositório (não só na wiki): pasta `book/` (`index.md`, `goals.md`, andamento front/back, infra).
+Pasta `book/` no repositório (`index.md`, `goals.md`, andamento front/back, infra).
 
 ## Ambiente lab
 
@@ -22,6 +23,7 @@ No repositório (não só na wiki): pasta `book/` (`index.md`, `goals.md`, andam
 | --- | --- |
 | 5173 | Vite DEV |
 | 8080 | Spring Boot |
+| 3000 | Node BFF |
 | 8088 / 8443 | Apache (HTTP/HTTPS) |
 | 3306 | MySQL `temdetudo_db` |
 

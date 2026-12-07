@@ -8,9 +8,11 @@
 | `/api/inventario`, `/api/inventario-itens` | Inventário | Pronto |
 | `/api/ordens-compra`, `/api/ordens-compra-itens` | OC | Pronto |
 | `/api/notas-entrada`, `/api/notas-entrada-itens` | NF entrada | Pronto |
-| `/api/giro-estoque` | `GiroEstoqueController` | Pronto (branch) |
-| `/api/relatorio-necessidade-compra` | `NecessidadeCompraController` | Pronto (branch) |
+| `/api/giro-estoque` | `GiroEstoqueController` | Pronto |
+| `/api/relatorio-necessidade-compra` | `NecessidadeCompraController` | Pronto |
 | `/api/dashboard-suprimentos` | Dashboard | Pronto |
+
+Dados de produtos/estoque vêm da reingestão Olist (~11 445 produtos).
 
 ## Front
 
